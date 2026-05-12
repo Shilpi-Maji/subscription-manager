@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Subscription Manager</title>
+  </head>
+  <body>
+    <section class="container">
+      <header>
+        <h1>Subscription Manager</h1>
+        <p>Track and Manage your recurring subscriptions</p>
+      </header>
+      <div class="dashboard">
+        <!-- Summary panel at the left side -->
+        <div class="summary-panel">
+          <h2>Summary</h2>
+          <div class="stats">
+            <div class="stat-card">
+              <h3 id="total-subs">0</h3>
+              <p>Total subscriptions</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="monthly-cost">$0</h3>
+              <p>Monthly Cost</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="annual-cost">$0</h3>
+              <p>Annual Cost</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="avg-cost">$0</h3>
+              <p>Average Cost</p>
+            </div>
+          </div>
+
+          <div class="upcoming">
+             <h3>Upcoming Payments</h3>
+            <div id="upcoming-list">
+              <!-- upcoming payments will be populated here -->
+              <p class="placeholder-text">No upcoming payments</p>
+            </div>
+          </div>
+        </div>
+        <!-- main panel at the right side -->
+        <div class="main-panel">
+          <div class="controls">
+            <div class="search-bar">
+              <input
+                type="text"
+                id="search-input"
+                placeholder="search subscriptions..."
+              />
+            </div>
+            <button id="add-subscription">Add Subscription</button>
+          </div>
+          <!-- overflow-x:auto is to make the table scrollable horizontally -->
+          <div style="overflow-x: auto">
+            <table class="subscription-table">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Billing Cycle</th>
+                  <th>Next Payment</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subscription-list">
+                <!-- subscription will be populated here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add/edit subscription modal -->
+    <section id="subscription-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Add Subscription</h2>
+          <span class="close">&times;</span>
+        </div>
+        <form id="subscription-form">
+          <input type="hidden" id="subscription-id" />
+          <div class="form-group">
+            <label for="service-name">Service Name</label>
+            <input type="text" id="service-name" required />
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select a category</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="productivity">Productivity</option>
+              <option value="utilities">Utilities</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" id="price" step="0.1" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="billing-cycle">Billing Cycle</label>
+            <select id="billing-cycle" required>
+              <option value="">Select a billing cycle</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="biannually">Biannually</option>
+              <option value="annually">Annually</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="next-payment">Next payment date</label>
+            <input type="date" id="next-payment" required />
+          </div>
+          <div class="action-buttons">
+            <button type="button" id="cancel-btn">Cancel</button>
+            <button type="submit" id="save-btn">Save</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <script src="app.js"></script>
+  </body>
+</html>
